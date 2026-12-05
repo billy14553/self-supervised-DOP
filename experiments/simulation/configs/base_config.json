@@ -1,0 +1,55 @@
+{
+  "experiment": "simulation_base",
+  "description": "Main synthetic scenario. One set of samples is drawn and measured twice: x* = P t is formed once and the target spectrum is x_t = (1 + eps) * x* + h + xi with L = diag(1 + eps), so the two domains are paired, as the three measured sets are. eps is a single smooth curve of normalised wavelength drawn once per instrument; its mean along the axis is a shared scale factor and its variation about that mean changes the band shape. h_rms = 1.0 leaves the untransferred model at RMSEP 1.69 on the target block (R^2 0.20), the regime calibration transfer exists for. eps_mean = 0 is the applicability region of sDOP: a constant coefficient is a pure scale factor, which the DOP family does not estimate and quantile mapping absorbs for free. Reference values follow a Gaussian of sd 2.0 truncated to the 0-10 working range (score_shape = bell), which is what a calibration set covering a finite range looks like.",
+  "seed": 0,
+  "profile_seed": 0,
+  "n_repeats": 10,
+  "out_dir": "results/base_loading_nogain",
+  "methods": [
+    "M0_pls",
+    "M1_dop",
+    "M2_udop",
+    "M3_dipals",
+    "M4_sdop",
+    "M5_qm_only",
+    "M6_proj_only",
+    "M8_dmc",
+    "M7_indomain",
+    "M9_sdop_source"
+  ],
+  "data": {
+    "n_wavelengths": 200,
+    "n_samples_source": 350,
+    "n_samples_target": 350,
+    "target_adapt_fraction": 0.3,
+    "score_range": [
+      0.0,
+      10.0
+    ],
+    "score_shape": "bell",
+    "score_sd": 0.2
+  },
+  "shift": {
+    "h_rms": 1.0,
+    "eps_mean": 0.0,
+    "eps_rms": 0.12,
+    "eps_order": 2,
+    "sample_specific_probability": 0.0,
+    "score_jitter": 0.0,
+    "snr": 100.0
+  },
+  "model": {
+    "pls_components": 2,
+    "rank_mode": "variance",
+    "dop_explained_variance": 0.99,
+    "dop_projection_rank": 3,
+    "max_projection_rank": null,
+    "kernel_width": null,
+    "dop_reference_count": null,
+    "udop_ncomp": 1,
+    "udop_svd_ncomp": 20,
+    "dipls_lambda": 100.0,
+    "dipls_heuristic": false,
+    "dipls_center_mode": "target"
+  }
+}

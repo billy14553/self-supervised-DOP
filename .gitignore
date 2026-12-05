@@ -1,0 +1,26 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Raw measured datasets (not included in the release)
+*.mat
+
+# Generated experiment outputs
+experiments/results/
+experiments/simulation/results/
+
+# Local logs and temporary artifacts
+*.log
+*.tmp
+.DS_Store
+
+# Editor and tooling state
+.idea/
+.vscode/
+.ipynb_checkpoints/
+.workbuddy-ai/

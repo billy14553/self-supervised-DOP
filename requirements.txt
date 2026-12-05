@@ -1,0 +1,12 @@
+# sDOP project - reference Python environment.
+#
+# Pins the environment used for the reported results (Python 3.10) so that a rerun
+# reproduces the same numbers.
+# Install with:  python -m pip install -r requirements.txt
+#
+# pycaltransfer is NOT listed here: it is vendored under src/pycaltransfer-0.1.8/ and
+# resolved at runtime by src/_vendor.py, so no pip install is needed for it.
+
+numpy==1.26.4
+scipy==1.11.4
+scikit-learn==1.4.2
